@@ -1,0 +1,34 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_fragment": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "pixelhewn:stone_shard"
+            ]
+          }
+        ]
+      }
+    },
+    "has_recipe": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipe": "pixelhewn:cobblestone_from_stone_shard"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_fragment",
+      "has_recipe"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "pixelhewn:cobblestone_from_stone_shard"
+    ]
+  }
+}

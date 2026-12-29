@@ -1,0 +1,52 @@
+{
+  "mappings": {
+    "dev/pixelhewn/mixin/BulkChestMixin": {
+      "setItem": "m_6836_(ILnet/minecraft/world/item/ItemStack;)V",
+      "Lnet/minecraft/world/level/block/entity/RandomizableContainerBlockEntity;getMaxStackSize()I": "Lnet/minecraft/world/level/block/entity/RandomizableContainerBlockEntity;m_6893_()I"
+    },
+    "dev/pixelhewn/mixin/BulkCreativeMixin": {
+      "handleSetCreativeModeSlot": "m_5964_(Lnet/minecraft/network/protocol/game/ServerboundSetCreativeModeSlotPacket;)V"
+    },
+    "dev/pixelhewn/mixin/BulkDropMixin": {
+      "merge(Lnet/minecraft/world/entity/item/ItemEntity;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/ItemStack;)V": "m_32022_(Lnet/minecraft/world/entity/item/ItemEntity;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/ItemStack;)V"
+    },
+    "dev/pixelhewn/mixin/BulkFurnaceMixin": {
+      "setItem": "m_6836_(ILnet/minecraft/world/item/ItemStack;)V",
+      "Lnet/minecraft/world/level/block/entity/AbstractFurnaceBlockEntity;getMaxStackSize()I": "Lnet/minecraft/world/level/block/entity/AbstractFurnaceBlockEntity;m_6893_()I"
+    },
+    "dev/pixelhewn/mixin/BulkHopperMixin": {
+      "setItem": "m_6836_(ILnet/minecraft/world/item/ItemStack;)V",
+      "Lnet/minecraft/world/level/block/entity/HopperBlockEntity;getMaxStackSize()I": "Lnet/minecraft/world/level/block/entity/HopperBlockEntity;m_6893_()I"
+    },
+    "dev/pixelhewn/mixin/BulkInventoryMixin": {
+      "hasRemainingSpaceForItem": "m_36014_(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/ItemStack;)Z",
+      "addResource(ILnet/minecraft/world/item/ItemStack;)I": "m_36047_(ILnet/minecraft/world/item/ItemStack;)I",
+      "Lnet/minecraft/world/entity/player/Inventory;getMaxStackSize()I": "Lnet/minecraft/world/entity/player/Inventory;m_6893_()I"
+    },
+    "dev/pixelhewn/mixin/BulkMenuMixin": {
+      "moveItemStackTo": "m_38903_(Lnet/minecraft/world/item/ItemStack;IIZ)Z",
+      "getRedstoneSignalFromContainer": "m_38938_(Lnet/minecraft/world/Container;)I",
+      "Lnet/minecraft/world/inventory/Slot;getMaxStackSize()I": "Lnet/minecraft/world/inventory/Slot;m_6641_()I",
+      "Lnet/minecraft/world/item/ItemStack;getCount()I": "Lnet/minecraft/world/item/ItemStack;m_41613_()I"
+    },
+    "dev/pixelhewn/mixin/BulkNetworkMixin": {
+      "readItem": "m_130267_()Lnet/minecraft/world/item/ItemStack;"
+    },
+    "dev/pixelhewn/mixin/BulkSaveMixin": {
+      "save": "m_41739_(Lnet/minecraft/nbt/CompoundTag;)Lnet/minecraft/nbt/CompoundTag;",
+      "of": "m_41712_(Lnet/minecraft/nbt/CompoundTag;)Lnet/minecraft/world/item/ItemStack;"
+    },
+    "dev/pixelhewn/mixin/BulkSimpleStorageMixin": {
+      "setItem": "m_6836_(ILnet/minecraft/world/item/ItemStack;)V",
+      "moveItemsBetweenStacks": "m_19185_(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/ItemStack;)V",
+      "Lnet/minecraft/world/SimpleContainer;getMaxStackSize()I": "Lnet/minecraft/world/SimpleContainer;m_6893_()I"
+    },
+    "dev/pixelhewn/mixin/BulkSlotMixin": {
+      "getMaxStackSize(Lnet/minecraft/world/item/ItemStack;)I": "m_5866_(Lnet/minecraft/world/item/ItemStack;)I"
+    },
+    "dev/pixelhewn/mixin/VoxelExplosionMixin": {
+      "finalizeExplosion(Z)V": "m_46075_(Z)V"
+    }
+  },
+  "data": {}
+}

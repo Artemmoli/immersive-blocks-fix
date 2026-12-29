@@ -1,0 +1,45 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SIS",
+    " W ",
+    " W "
+  ],
+  "key": {
+    "S": [
+      {
+        "item": "pixelhewn:stone_shard"
+      },
+      {
+        "type": "forge:partial_nbt",
+        "item": "pixelhewn:material_chip",
+        "nbt": {
+          "Material": {
+            "id": "pixelhewn:stone_shard"
+          }
+        }
+      }
+    ],
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "W": [
+      {
+        "item": "pixelhewn:wood_splinter"
+      },
+      {
+        "type": "forge:partial_nbt",
+        "item": "pixelhewn:material_chip",
+        "nbt": {
+          "Material": {
+            "id": "pixelhewn:wood_splinter"
+          }
+        }
+      }
+    ]
+  },
+  "result": {
+    "item": "pixelhewn:mason_hammer",
+    "count": 1
+  }
+}

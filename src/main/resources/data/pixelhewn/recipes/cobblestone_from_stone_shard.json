@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "pixelhewn:stone_shard"
+    },
+    {
+      "item": "pixelhewn:stone_shard"
+    },
+    {
+      "item": "pixelhewn:stone_shard"
+    },
+    {
+      "item": "pixelhewn:stone_shard"
+    }
+  ],
+  "result": {
+    "item": "minecraft:cobblestone"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_chip": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "pixelhewn:material_chip",
+              "pixelhewn:wood_splinter"
+            ]
+          }
+        ]
+      }
+    },
+    "has_recipe": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipe": "pixelhewn:carved_wood_chestplate"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_chip",
+      "has_recipe"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "pixelhewn:carved_wood_chestplate"
+    ]
+  }
+}

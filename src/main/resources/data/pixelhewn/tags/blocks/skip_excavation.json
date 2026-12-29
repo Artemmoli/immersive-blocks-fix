@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:moving_piston",
+    "minecraft:piston_head",
+    "minecraft:barrier",
+    "minecraft:structure_void",
+    "minecraft:light",
+    "pixelhewn:mine_brace"
+  ]
+}

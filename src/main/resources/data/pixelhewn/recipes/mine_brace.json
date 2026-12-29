@@ -1,0 +1,31 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PPP",
+    " W ",
+    " W "
+  ],
+  "key": {
+    "P": {
+      "tag": "minecraft:planks"
+    },
+    "W": [
+      {
+        "item": "pixelhewn:wood_splinter"
+      },
+      {
+        "type": "forge:partial_nbt",
+        "item": "pixelhewn:material_chip",
+        "nbt": {
+          "Material": {
+            "id": "pixelhewn:wood_splinter"
+          }
+        }
+      }
+    ]
+  },
+  "result": {
+    "item": "pixelhewn:mine_brace",
+    "count": 2
+  }
+}

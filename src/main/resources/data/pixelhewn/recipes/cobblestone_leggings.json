@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "MMM",
+    "M M",
+    "M M"
+  ],
+  "key": {
+    "M": [
+      {
+        "item": "pixelhewn:stone_shard"
+      },
+      {
+        "type": "forge:partial_nbt",
+        "item": "pixelhewn:material_chip",
+        "nbt": {
+          "Material": {
+            "id": "pixelhewn:stone_shard"
+          }
+        }
+      }
+    ]
+  },
+  "result": {
+    "item": "pixelhewn:cobblestone_leggings"
+  }
+}

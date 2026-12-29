@@ -1,0 +1,34 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_fragment": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "pixelhewn:wood_splinter"
+            ]
+          }
+        ]
+      }
+    },
+    "has_recipe": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipe": "pixelhewn:oak_planks_from_wood_splinter"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_fragment",
+      "has_recipe"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "pixelhewn:oak_planks_from_wood_splinter"
+    ]
+  }
+}

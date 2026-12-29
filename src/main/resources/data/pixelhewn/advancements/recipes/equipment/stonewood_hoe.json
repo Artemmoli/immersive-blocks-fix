@@ -1,0 +1,35 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_chip": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "pixelhewn:material_chip",
+              "pixelhewn:stone_shard"
+            ]
+          }
+        ]
+      }
+    },
+    "has_recipe": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipe": "pixelhewn:stonewood_hoe"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_chip",
+      "has_recipe"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "pixelhewn:stonewood_hoe"
+    ]
+  }
+}

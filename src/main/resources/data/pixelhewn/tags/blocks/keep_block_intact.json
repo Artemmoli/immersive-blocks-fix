@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    "#minecraft:ice",
+    "minecraft:tnt",
+    "minecraft:piston",
+    "minecraft:sticky_piston",
+    "minecraft:observer",
+    "minecraft:note_block",
+    "minecraft:slime_block",
+    "minecraft:honey_block",
+    "minecraft:sculk",
+    "minecraft:farmland",
+    "minecraft:powder_snow",
+    {"id":"#forge:concrete_powder","required":false}
+  ]
+}

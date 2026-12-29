@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "pixelhewn:wood_splinter"
+    },
+    {
+      "item": "pixelhewn:wood_splinter"
+    }
+  ],
+  "result": {
+    "item": "minecraft:oak_planks"
+  }
+}

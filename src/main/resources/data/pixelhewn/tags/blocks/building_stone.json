@@ -1,0 +1,12 @@
+{
+  "replace":false,
+  "values":[
+    "minecraft:cobblestone",
+    "minecraft:mossy_cobblestone",
+    "minecraft:cobbled_deepslate",
+    "minecraft:blackstone",
+    "minecraft:calcite",
+    {"id":"#forge:stone","required":false},
+    {"id":"#forge:cobblestone","required":false}
+  ]
+}
