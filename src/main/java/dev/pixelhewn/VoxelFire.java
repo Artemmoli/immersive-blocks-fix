@@ -35,8 +35,10 @@ public final class VoxelFire {
                return true;
             }
 
-            burn(level, pos, state, direction, true);
-            return true;
+            // Only replace vanilla fire handling when this pixel burn actually
+            // consumed material. If a random burn ray misses, let FireBlock's
+            // normal tryCatchFire logic run so the block can still catch fire.
+            return burn(level, pos, state, direction, true);
          }
       } else {
          return false;

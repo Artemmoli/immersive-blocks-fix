@@ -88,11 +88,22 @@ final class MiningChips {
       }
 
       batch = Mth.clamp(batch, 1, 4096);
+      batch = Math.min(4096, (batch + 3) & ~3);
       long basePixels = (long)batch * (long)resultCount;
       long fullShare = CarvedBlock.Layer.FULL_SHARE;
-      long scaled = (basePixels * (long)Math.max(0, share) + fullShare / 2L) / fullShare;
-      int pixels = (int)Math.min(36864L, scaled);
-      return pixels <= 0 ? ItemStack.EMPTY : MaterialChipItem.chip(source, material, pixels, batch);
+      // A full block is represented by four recoverable chip items. Each chip
+      // carries one quarter of the block's material, so recovery still yields
+      // exactly the original one-block value while ordinary blocks no longer
+      // appear as one immediately craftable fragment.
+      long scaledPerChip = (basePixels * (long)Math.max(0, share)) / (fullShare * 4L);
+      int pixelsPerChip = (int)Math.min(36864L, scaledPerChip);
+      if (pixelsPerChip <= 0) {
+         return ItemStack.EMPTY;
+      }
+
+      ItemStack reward = MaterialChipItem.chip(source, material, pixelsPerChip, batch);
+      reward.setCount(4);
+      return reward;
    }
 
    static void spawnReward(
