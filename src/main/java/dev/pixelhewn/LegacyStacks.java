@@ -37,7 +37,12 @@ final class LegacyStacks {
 
             while (excess > 0) {
                int amount = Math.min(excess, limit);
-               player.drop(stack.copyWithCount(amount), false);
+               ItemStack remainder = stack.copyWithCount(amount);
+               inventory.add(remainder);
+               if (!remainder.isEmpty()) {
+                  player.drop(remainder, false);
+               }
+
                excess -= amount;
             }
          }

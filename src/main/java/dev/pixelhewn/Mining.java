@@ -25,7 +25,6 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.AxeItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockGetter;
@@ -51,7 +50,6 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.HitResult.Type;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.common.ToolActions;
 import net.minecraftforge.event.TickEvent.Phase;
 import net.minecraftforge.event.TickEvent.ServerTickEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent.LeftClickBlock;
@@ -132,7 +130,7 @@ final class Mining {
    }
 
    static Mining.Profile profile(Player player, BlockState state, Level level, BlockPos pos) {
-      return profile(player, state, level, pos, CutPattern.CRATER);
+      return profile(player, state, level, pos, CutPattern.preferred(MiningTool.of(player.getMainHandItem()), MiningMaterial.of(state, level, pos)));
    }
 
    static Mining.Profile profile(Player player, BlockState state, Level level, BlockPos pos, CutPattern pattern) {
@@ -144,7 +142,8 @@ final class Mining {
       int depth = width > 1 ? Mth.clamp(width + 3, 4, 9) : 4;
       float hardness = Math.max(0.1F, state.getDestroySpeed(level, pos));
       int delay = Mth.clamp(Mth.ceil(3.0F + hardness * 2.6F / Math.max(0.2F, speed)), 3, 20);
-      if (axe(tool) && toolSpeed > 1.0F) {
+      MiningTool toolKind = MiningTool.of(tool);
+      if (toolKind == MiningTool.AXE && toolSpeed > 1.0F) {
          int span = Math.min(16, 10 + width);
          int bite = 4 + width / 2;
          return player.isShiftKeyDown()
@@ -175,6 +174,9 @@ final class Mining {
                case GOUGE, SCOOP -> Math.max(2, spread - 2);
                default -> spread;
             };
+            if (toolKind == MiningTool.SHOVEL && toolSpeed > 1.0F && material == MiningMaterial.LOOSE) {
+               height = Math.max(2, height - 1);
+            }
             return new Mining.Profile(spread, height, reach, delay, VoxelGrid.Blade.from(pattern));
          } else {
             return new Mining.Profile(1, 1, player.isShiftKeyDown() ? 1 : depth, delay, VoxelGrid.Blade.FLAT);
@@ -191,7 +193,7 @@ final class Mining {
    }
 
    static boolean axe(ItemStack tool) {
-      return tool.getItem() instanceof AxeItem || tool.canPerformAction(ToolActions.AXE_STRIP);
+      return MiningTool.of(tool) == MiningTool.AXE;
    }
 
    static BlockHitResult refineFenceHit(Player player, BlockHitResult hit, BlockState displayed) {
@@ -260,9 +262,9 @@ final class Mining {
                   return;
                }
 
-               CutPattern rolled = CutPattern.roll(level.random, LAST_SHAPE.get(player));
-               Mining.Profile profile = profile(player, original, level, requested, rolled);
                MiningMaterial material = MiningMaterial.of(original, level, requested);
+               CutPattern rolled = CutPattern.roll(level.random, LAST_SHAPE.get(player), MiningTool.of(tool), material);
+               Mining.Profile profile = profile(player, original, level, requested, rolled);
                boolean hammer = isHeavy(tool);
                Mining.Rhythm previous = RHYTHM.get(player);
                int rhythm = previous != null && previous.item == tool.getItem() && time - previous.at <= 14L ? previous.streak : 0;
@@ -472,7 +474,8 @@ final class Mining {
       }
 
       int total = 256 * Direction.values().length;
-      if (VoxelGrid.spent(shell.pixels.cardinality(), total)) {
+      int remaining = total - shell.pixels.cardinality();
+      if (VoxelGrid.spent(remaining, total)) {
          if (!level.removeBlock(pos, false)) {
             shell.pixels.clear();
             shell.pixels.or(before);

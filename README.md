@@ -1,5 +1,7 @@
 # Immersive Blocks — исправленная сборка (Minecraft 1.20.1, Forge)
 
+Подробное описание устройства, решений и дальнейшей проверки находится в [заметках проекта](docs/PROJECT_NOTES.md).
+
 Исправленная копия мода **Immersive Blocks** (`Immersive-Blocks-Forge-1.20.1-v1.9.0.jar`, mod id `pixelhewn`) для Minecraft 1.20.1 / Forge 47+.
 
 ## Скачать

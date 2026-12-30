@@ -25,6 +25,7 @@ final class VoxelGrid {
    private final BitSet removed;
    private int removedCount;
    private VoxelShape shape;
+   private List<BitSet> connectedComponents;
 
    VoxelGrid(long[] bits) {
       this.removed = BitSet.valueOf(bits);
@@ -88,7 +89,25 @@ final class VoxelGrid {
    }
 
    static boolean spent(VoxelGrid grid, int sourceSize) {
-      return spent(grid.count(), sourceSize);
+      int remaining = grid.count();
+      if (spent(remaining, sourceSize)) {
+         return true;
+      }
+
+      return sourceSize >= 3000 && (long)remaining * 100L <= (long)sourceSize * 30L && !grid.hasInteriorCells();
+   }
+
+   private boolean hasInteriorCells() {
+      for (int cell = this.removed.nextClearBit(0); cell < 4096; cell = this.removed.nextClearBit(cell + 1)) {
+         int x = cell % 16;
+         int y = cell / 16 % 16;
+         int z = cell / 256;
+         if (x > 0 && x < 15 && y > 0 && y < 15 && z > 0 && z < 15) {
+            return true;
+         }
+      }
+
+      return false;
    }
 
    boolean solid(int x, int y, int z) {
@@ -125,8 +144,8 @@ final class VoxelGrid {
 
       for (int v = 0; v < stroke.height; v++) {
          for (int u = 0; u < stroke.width; u++) {
-            if (stroke.includes(u, v)) {
-               int distance = stroke.depthAt(u, v, depth);
+            int distance = stroke.cutDepth(u, v, depth);
+            if (distance > 0) {
 
                for (int offset = 0; offset < distance; offset++) {
                   int plane = stroke.plane + offset * inward;
@@ -147,6 +166,7 @@ final class VoxelGrid {
       if (!chips.isEmpty()) {
          this.removedCount = this.removedCount + chips.cardinality();
          this.shape = null;
+         this.connectedComponents = null;
       }
 
       return chips;
@@ -178,6 +198,9 @@ final class VoxelGrid {
    }
 
    List<BitSet> components() {
+      if (this.connectedComponents != null) {
+         return this.connectedComponents;
+      }
       BitSet open = this.cells();
       List<BitSet> components = new ArrayList<>();
       int[] queue = new int[4096];
@@ -221,13 +244,15 @@ final class VoxelGrid {
       }
 
       components.sort(Comparator.comparingInt(BitSet::cardinality).reversed());
-      return components;
+      this.connectedComponents = List.copyOf(components);
+      return this.connectedComponents;
    }
 
    void detach(BitSet cells) {
       this.removed.or(cells);
       this.removedCount = this.removed.cardinality();
       this.shape = null;
+      this.connectedComponents = null;
    }
 
    static boolean touchesBottom(BitSet cells) {
@@ -369,8 +394,14 @@ final class VoxelGrid {
    }
 
    static record Stroke(int u, int v, int plane, int width, int height, VoxelGrid.Blade blade) {
-      int depthAt(int x, int y, int depth) {
+      int cutDepth(int x, int y, int depth) {
+         if (x < 0 || x >= this.width || y < 0 || y >= this.height || !VoxelGrid.inside(this.u + x) || !VoxelGrid.inside(this.v + y)) {
+            return 0;
+         }
          double d = this.slope(x, y);
+         if (this.blade != Blade.FLAT && d >= 1.025) {
+            return 0;
+         }
 
          double taper = switch (this.blade) {
             case FLAT, LINE -> 0.0;
