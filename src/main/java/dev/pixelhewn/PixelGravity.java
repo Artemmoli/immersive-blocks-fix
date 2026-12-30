@@ -154,6 +154,7 @@ final class PixelGravity {
             BitSet cells = layer.grid().cells();
             int totalCells = layer.grid().count();
             int detachedShare = 0;
+            int detachedCells = 0;
 
             for (BitSet group : unsupported) {
                BitSet chunk = (BitSet)group.clone();
@@ -176,6 +177,7 @@ final class PixelGravity {
 
                   spawned.add(piece);
                   detachedShare += chunkShare;
+                  detachedCells += chunk.cardinality();
                   cells.andNot(chunk);
                }
             }
@@ -187,7 +189,7 @@ final class PixelGravity {
                      VoxelGrid.fromCells(cells),
                      layer.sourceSize(),
                      Math.max(0, layer.share() - detachedShare),
-                     Math.max(1, cells.cardinality())
+                     ExcavationProgress.afterDetach(layer.progressSize(), detachedCells)
                   )
                );
             }

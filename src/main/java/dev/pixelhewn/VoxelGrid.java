@@ -85,29 +85,11 @@ final class VoxelGrid {
    }
 
    static boolean spent(int remaining, int sourceSize) {
-      return remaining <= 0 || (long)remaining * 4L <= (long)Math.max(1, sourceSize);
+      return ExcavationProgress.spent(remaining, sourceSize);
    }
 
    static boolean spent(VoxelGrid grid, int sourceSize) {
-      int remaining = grid.count();
-      if (spent(remaining, sourceSize)) {
-         return true;
-      }
-
-      return sourceSize >= 3000 && (long)remaining * 100L <= (long)sourceSize * 30L && !grid.hasInteriorCells();
-   }
-
-   private boolean hasInteriorCells() {
-      for (int cell = this.removed.nextClearBit(0); cell < 4096; cell = this.removed.nextClearBit(cell + 1)) {
-         int x = cell % 16;
-         int y = cell / 16 % 16;
-         int z = cell / 256;
-         if (x > 0 && x < 15 && y > 0 && y < 15 && z > 0 && z < 15) {
-            return true;
-         }
-      }
-
-      return false;
+      return spent(grid.count(), sourceSize);
    }
 
    boolean solid(int x, int y, int z) {
@@ -147,13 +129,21 @@ final class VoxelGrid {
             int distance = stroke.cutDepth(u, v, depth);
             if (distance > 0) {
 
-               for (int offset = 0; offset < distance; offset++) {
-                  int plane = stroke.plane + offset * inward;
-                  if (!inside(plane)) {
-                     break;
-                  }
-
-                  int cell = index(face, plane, stroke.u + u, stroke.v + v);
+               int columnU = stroke.u + u;
+               int columnV = stroke.v + v;
+               // Follow the exposed surface in each column. A shared plane
+               // leaves uncut ridges beside previously excavated holes.
+               int start = stroke.plane;
+               int skipped = 0;
+               while (inside(start) && skipped < depth && !this.solid(face, start, columnU, columnV)) {
+                  start += inward;
+                  skipped++;
+               }
+               if (!this.solid(face, start, columnU, columnV)) {
+                  continue;
+               }
+               for (int offset = 0; offset < distance && inside(start); offset++, start += inward) {
+                  int cell = index(face, start, columnU, columnV);
                   if (!this.removed.get(cell)) {
                      this.removed.set(cell);
                      chips.set(cell);

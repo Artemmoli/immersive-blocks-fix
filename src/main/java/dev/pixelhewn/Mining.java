@@ -409,14 +409,8 @@ final class Mining {
             StructurePhysics.supportChanged(level, player, pos, original, data.grid);
          }
 
-         MiningChips.spawnReward(
-            level,
-            player,
-            original,
-            removed,
-            Vec3.atLowerCornerOf(pos),
-            face,
-            MiningChips.shareReward(level, player, original, total, harvest, pos, share)
+         MiningChips.dropMinedReward(
+            level, pos, MiningChips.shareReward(level, player, original, total, harvest, pos, share)
          );
       } else {
          layers.set(layerIndex, new CarvedBlock.Layer(original, grid, total, share, progress));
@@ -485,14 +479,8 @@ final class Mining {
          saved.markPlaced(pos, false);
          StructurePhysics.supportChanged(level, player, pos, state, null);
          boolean harvest = !state.requiresCorrectToolForDrops() || player.hasCorrectToolForDrops(state);
-         MiningChips.spawnReward(
-            level,
-            player,
-            state,
-            removed,
-            Vec3.atLowerCornerOf(pos),
-            hit.getDirection(),
-            MiningChips.shareReward(level, player, state, 4096, harvest, pos, CarvedBlock.Layer.FULL_SHARE)
+         MiningChips.dropMinedReward(
+            level, pos, MiningChips.shareReward(level, player, state, 4096, harvest, pos, CarvedBlock.Layer.FULL_SHARE)
          );
       } else {
          saved.setDirty();

@@ -205,3 +205,12 @@ publishing {
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8' // Use the UTF-8 charset for Java compilation
 }
+
+tasks.register('testExcavationProgress', JavaExec) {
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'dev.pixelhewn.ExcavationProgressTest'
+}
+tasks.named('check') {
+    dependsOn tasks.named('testExcavationProgress')
+}

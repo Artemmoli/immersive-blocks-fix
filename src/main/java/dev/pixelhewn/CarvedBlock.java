@@ -203,6 +203,7 @@ final class CarvedBlock extends Block implements EntityBlock {
          tag.putInt("OriginalCells", this.originalCells);
          tag.putInt("RewardShare", this.rewardShare);
          tag.putInt("ProgressSize", this.progressSize);
+         tag.putInt("MiningProgressVersion", 1);
          if (!this.soot.isEmpty()) {
             tag.putLongArray("Soot", this.soot.toLongArray());
          }
@@ -242,6 +243,9 @@ final class CarvedBlock extends Block implements EntityBlock {
          this.originalCells = tag.contains("OriginalCells") ? Math.max(1, tag.getInt("OriginalCells")) : 4096;
          this.rewardShare = tag.contains("RewardShare") ? Math.max(0, tag.getInt("RewardShare")) : CarvedBlock.Layer.FULL_SHARE;
          this.progressSize = tag.contains("ProgressSize") ? Math.max(1, tag.getInt("ProgressSize")) : this.originalCells;
+         if (!tag.contains("MiningProgressVersion")) {
+            this.progressSize = ExcavationProgress.migrate(this.progressSize, this.originalCells, this.rewardShare);
+         }
          this.soot.clear();
          this.soot.or(BitSet.valueOf(tag.getLongArray("Soot")));
          this.soot.and(this.grid.cells());
@@ -259,6 +263,9 @@ final class CarvedBlock extends Block implements EntityBlock {
                int share = part.contains("Share") ? Math.max(0, part.getInt("Share")) : CarvedBlock.Layer.FULL_SHARE;
                int sourceSize = Math.max(1, part.getInt("SourceSize"));
                int progress = part.contains("ProgressSize") ? Math.max(1, part.getInt("ProgressSize")) : sourceSize;
+               if (!tag.contains("MiningProgressVersion")) {
+                  progress = ExcavationProgress.migrate(progress, sourceSize, share);
+               }
                additions.add(
                   new CarvedBlock.Layer(state, new VoxelGrid(part.getLongArray("Removed")), sourceSize, share, progress)
                );

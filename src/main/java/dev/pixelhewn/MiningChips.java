@@ -106,6 +106,14 @@ final class MiningChips {
       return reward;
    }
 
+   static void dropMinedReward(ServerLevel level, BlockPos pos, ItemStack reward) {
+      // Mining completion drops real items immediately. Physical falling
+      // debris remains handled separately by the physics and blast paths.
+      if (!reward.isEmpty()) {
+         Block.popResource(level, pos, reward);
+      }
+   }
+
    static void spawnReward(
       ServerLevel level,
       ServerPlayer player,
