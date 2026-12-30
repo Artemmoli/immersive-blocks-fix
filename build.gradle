@@ -214,3 +214,12 @@ tasks.register('testExcavationProgress', JavaExec) {
 tasks.named('check') {
     dependsOn tasks.named('testExcavationProgress')
 }
+
+tasks.register('testMiningClassification', JavaExec) {
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'dev.pixelhewn.MiningClassificationTest'
+}
+tasks.named('check') {
+    dependsOn tasks.named('testMiningClassification')
+}

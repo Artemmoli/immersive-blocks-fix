@@ -29,19 +29,9 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.AttachedStemBlock;
-import net.minecraft.world.level.block.BedBlock;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.CocoaBlock;
-import net.minecraft.world.level.block.CropBlock;
-import net.minecraft.world.level.block.DoorBlock;
-import net.minecraft.world.level.block.DoublePlantBlock;
-import net.minecraft.world.level.block.NetherWartBlock;
-import net.minecraft.world.level.block.PitcherCropBlock;
 import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.SoundType;
-import net.minecraft.world.level.block.StemBlock;
-import net.minecraft.world.level.block.SweetBerryBushBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
@@ -66,7 +56,6 @@ import net.minecraftforge.network.NetworkEvent.Context;
 final class Mining {
    static final TagKey<Block> NO_EXCAVATION = TagKey.create(Registries.BLOCK, Pixelhewn.id("skip_excavation"));
    static final TagKey<Block> KEEP_INTACT = TagKey.create(Registries.BLOCK, Pixelhewn.id("keep_block_intact"));
-   private static final TagKey<Block> CROPS = TagKey.create(Registries.BLOCK, new ResourceLocation("minecraft", "crops"));
    private static final int REPLACE_FLAGS = 50;
    private static final Map<ServerPlayer, Long> NEXT_STRIKE = new WeakHashMap<>();
    private static final Map<ServerPlayer, Long> NEXT_REQUEST = new WeakHashMap<>();
@@ -93,7 +82,7 @@ final class Mining {
    static boolean active(Player player, Level level, BlockPos pos) {
       if (!player.isCreative() && !player.isSpectator()) {
          BlockState state = level.getBlockState(pos);
-         return !state.isAir() && !state.is(NO_EXCAVATION) && !normalBreak(state) && state.getDestroySpeed(level, pos) >= 0.0F;
+         return !state.isAir() && !state.is(NO_EXCAVATION) && !MiningTargets.normalBreak(state, level, pos) && state.getDestroySpeed(level, pos) >= 0.0F;
       } else {
          return false;
       }
@@ -108,25 +97,10 @@ final class Mining {
             && state.getFluidState().isEmpty()
             && !state.isSignalSource()
             && !state.is(KEEP_INTACT)
-            && !normalBreak(state)
+            && !MiningTargets.normalBreak(state, level, pos)
             && state.getRenderShape() == RenderShape.MODEL
          ? Botany.sculpted(state) || FenceCuts.isFence(state) || !state.getShape(level, pos).isEmpty()
          : false;
-   }
-
-   private static boolean normalBreak(BlockState state) {
-      Block block = state.getBlock();
-      return state.is(CROPS)
-         || block instanceof CropBlock
-         || block instanceof StemBlock
-         || block instanceof AttachedStemBlock
-         || block instanceof SweetBerryBushBlock
-         || block instanceof NetherWartBlock
-         || block instanceof CocoaBlock
-         || block instanceof PitcherCropBlock
-         || block instanceof DoublePlantBlock
-         || block instanceof DoorBlock
-         || block instanceof BedBlock;
    }
 
    static Mining.Profile profile(Player player, BlockState state, Level level, BlockPos pos) {
